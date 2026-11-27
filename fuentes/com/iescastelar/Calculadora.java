@@ -16,6 +16,8 @@
  * <https://www.gnu.org/licenses/>.
  */
 
+package com.iescastelar;
+
 /**
  * Clase de utilidades matemáticas básicas.
  *

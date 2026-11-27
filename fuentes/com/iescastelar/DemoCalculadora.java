@@ -16,6 +16,8 @@
  * <https://www.gnu.org/licenses/>.
  */
 
+package com.iescastelar;
+
 /**
  * Programa de demostración de la clase {@link Calculadora}.
  *
