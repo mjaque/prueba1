@@ -4,3 +4,5 @@ Para compilar:
 Para ejecutar:
 	java -cp compilados com.iescastelar.DemoCalculadora
 
+Para ejecutar el linter:
+	java -jar lib/checkstyle-14.5.0-all.jar -c herramientas/checkstyle.xml fuentes/com/iescastelar/*.java
