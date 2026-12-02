@@ -38,9 +38,9 @@ public class Calculadora {
      * @param b el segundo sumando
      * @return  la suma de {@code a} y {@code b}
      */
-    public Integer sumar(Integer a, Integer b) {
-        return a + b;
-    }
+	 public Integer sumar(Integer a, Integer b) {
+	 	return a + b;
+	}
 
     /**
      * Resta dos números enteros.

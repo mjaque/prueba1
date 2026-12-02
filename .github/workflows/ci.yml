@@ -8,7 +8,7 @@ jobs:
 
     steps:
       - name: Checkout del repositorio
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Configurar el JDK
         uses: actions/setup-java@v5
@@ -20,3 +20,14 @@ jobs:
         run: |
           mkdir compilados
           javac -d compilados fuentes/com/iescastelar/*.java
+
+     - name: Descargar CheckStyle
+	   run: |
+	     mkdir lib
+		 curl -sSL -o lib/checkstyle.jar \
+            "https://github.com/checkstyle/checkstyle/releases/download/checkstyle-14.5.0/checkstyle-14.5.0-all.jar"
+
+     - name: Ejecutar CheckStyle
+	   run: |
+	     java -jar lib/checkstyle.jar -c herramientas/checkstyle.xml fuentes/com/iescastelar/*.java
+
