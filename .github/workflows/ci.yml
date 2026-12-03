@@ -26,10 +26,10 @@ jobs:
          mkdir lib
          curl -sSL -o lib/checkstyle.jar \
             "https://github.com/checkstyle/checkstyle/releases/download/checkstyle-14.5.0/checkstyle-14.5.0-all.jar"
-		 curl -sSL -o lib/spotbugs.tgz \
-		    "https://github.com/spotbugs/spotbugs/releases/download/4.10.5/spotbugs-4.10.5.tgz"
-		 tar -xzf lib/spotbugs.tgz
-		 rm lib/spotbugs.tgz
+         curl -sSL -o lib/spotbugs.tgz \
+            "https://github.com/spotbugs/spotbugs/releases/download/4.10.5/spotbugs-4.10.5.tgz"
+         tar -xzf lib/spotbugs.tgz
+         rm lib/spotbugs.tgz
 
       - name: Ejecutar CheckStyle
         run: |
