@@ -29,7 +29,7 @@ jobs:
          curl -sSL -o lib/spotbugs.tgz \
             "https://github.com/spotbugs/spotbugs/releases/download/4.10.5/spotbugs-4.10.5.tgz"
          tar -xzf lib/spotbugs.tgz
-		 mv spotbugs-4.10.5 lib/
+         mv spotbugs-4.10.5 lib/
          rm lib/spotbugs.tgz
 
       - name: Ejecutar CheckStyle
