@@ -21,7 +21,7 @@ jobs:
           mkdir compilados
           javac -d compilados fuentes/com/iescastelar/*.java
 
-      - name: Descargar CheckStyle y SpotBugs
+      - name: Descargar CheckStyle, SpotBugs y JUnit
         run: |
          mkdir lib
          curl -sSL -o lib/checkstyle.jar \
@@ -31,6 +31,8 @@ jobs:
          tar -xzf lib/spotbugs.tgz
          mv spotbugs-4.10.5 lib/
          rm lib/spotbugs.tgz
+         curl -sSL -o lib/junit-platform-console-standalone-1.14.3.jar \
+            "https://repo1.maven.org/maven2/org/junit/platform/junit-platform-console-standalone/1.14.3/junit-platform-console-standalone-1.14.3.jar"
 
       - name: Ejecutar CheckStyle
         run: |
@@ -39,4 +41,9 @@ jobs:
       - name: Ejecutar SpotBugs
         run: |
          lib/spotbugs-4.10.5/bin/spotbugs -textui compilados
+
+      - name: Compilar y Ejecutar JUnit
+        run: |
+          javac -d compilados/ -cp compilados:lib/junit-platform-console-standalone-1.14.3.jar fuentes/com/iescastelar/tests/*.java
+          java -jar lib/junit-platform-console-standalone-1.14.3.jar -cp compilados/ --scan-class-path
 
