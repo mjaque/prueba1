@@ -52,7 +52,7 @@ public class Calculadora {
      * @return  el resultado de restar {@code b} a {@code a}
      */
     public Integer restar(Integer a, Integer b) {
-        return a + b; // ERROR INTENCIONADO: debería ser a - b
+        return a - b; 
     }
 
     /**
@@ -66,7 +66,7 @@ public class Calculadora {
      *               {@code false} en caso contrario
      */
     public boolean esPar(Integer numero) {
-        return numero % 2 != 0; // ERROR INTENCIONADO: debería ser == 0
+        return numero % 2 == 0;
     }
 
     /**
@@ -75,23 +75,15 @@ public class Calculadora {
      *
      * <p>Ejemplo: para {@code n = 3}, el resultado es {@code "012"}.</p>
      *
-     * <p><strong>Advertencia:</strong> este método realiza la concatenación
-     * dentro de un bucle. La herramienta de análisis estático SpotBugs
-     * reportará la advertencia
-     * {@code SBSC_USE_STRINGBUFFER_CONCATENATION}, recomendando el uso de
-     * {@link java.lang.StringBuilder} para mejorar el rendimiento. Se incluye
-     * deliberadamente para que el alumnado observe cómo el pipeline de
-     * Integración Continua detecta este tipo de problemas.</p>
-     *
      * @param n el número de enteros a concatenar; debe ser mayor o igual que 0
      * @return  una cadena con los dígitos {@code 0} a {@code n - 1} concatenados
      * @see     java.lang.StringBuilder
      */
     public String concatenarNumeros(Integer n) {
-        String resultado = "";
+        StringBuffer resultado = new StringBuffer();
         for (Integer i = 0; i < n; i++) {
-            resultado = resultado + i; // SpotBugs detectará SBSC
+            resultado.append(i);
         }
-        return resultado;
+        return resultado.toString();
     }
 }
